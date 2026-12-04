@@ -28,7 +28,11 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Download Quran pages
-        run: python native/fetch_mushaf.py
+        run: |
+          python native/fetch_mushaf.py || {
+            rm -rf www/mushaf
+            echo "Offline Quran verification failed"
+          }
 
       - name: Prepare Android
         run: |
